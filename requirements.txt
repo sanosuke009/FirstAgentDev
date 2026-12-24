@@ -1,0 +1,12 @@
+# AI Agentic Test Platform - Python dependencies
+# Gemini API client and environment configuration
+google-genai
+python-dotenv
+
+# Agent orchestration and structured data
+langgraph
+pydantic
+
+# HTTP integrations and automated Python tests
+requests
+pytest
