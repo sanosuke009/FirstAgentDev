@@ -1,0 +1,54 @@
+import json
+from pathlib import Path
+
+from orchestrator.graph import build_graph
+
+
+def main():
+
+    graph = build_graph()
+
+    initial_state = {
+        "requirement": """
+        Build an Employee Management web application.
+
+        Requirements:
+        - Create employees
+        - View employees
+        - Update employees
+        - Delete employees
+        - PostgreSQL database
+        - REST API
+        """,
+        "architecture": {},
+        "status": "PENDING"
+    }
+
+    result = graph.invoke(initial_state)
+
+    print("\n=== ARCHITECTURE JSON ===\n")
+
+    print(
+        json.dumps(
+            result["architecture"],
+            indent=2
+        )
+    )
+
+    print("\nStatus:", result["status"])
+
+    output_dir = Path("generated")
+    output_dir.mkdir(exist_ok=True)
+
+    output_file = output_dir / "architecture.json"
+
+    output_file.write_text(
+        json.dumps(result["architecture"], indent=2),
+        encoding="utf-8"
+    )
+
+    print(f"\nArchitecture saved to: {output_file}")
+
+
+if __name__ == "__main__":
+    main()

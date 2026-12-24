@@ -4,7 +4,9 @@ import random
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 from google.genai.errors import ServerError
+from pydantic import BaseModel
 
 load_dotenv()
 
@@ -24,11 +26,10 @@ class GeminiClient:
             "gemini-3.1-flash-lite"
         )
 
+    # Standard text generation
     def generate(self, prompt: str) -> str:
 
-        max_attempts = 3
-
-        for attempt in range(max_attempts):
+        for attempt in range(3):
 
             try:
                 response = self.client.models.generate_content(
@@ -40,18 +41,48 @@ class GeminiClient:
 
             except ServerError as error:
 
-                if error.code != 503:
-                    raise
-
-                if attempt == max_attempts - 1:
+                if error.code != 503 or attempt == 2:
                     raise
 
                 delay = min(2 ** attempt, 8)
                 delay += random.uniform(0, 1)
 
-                print(
-                    f"Gemini unavailable (503). "
-                    f"Retrying after {delay:.1f} seconds."
+                print(f"Gemini unavailable. Retrying in {delay:.1f}s")
+
+                time.sleep(delay)
+
+    # Structured JSON generation
+    def generate_structured(
+        self,
+        prompt: str,
+        schema: type[BaseModel]
+    ) -> BaseModel:
+
+        for attempt in range(3):
+
+            try:
+                response = self.client.models.generate_content(
+                    model=self.model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_json_schema=schema.model_json_schema()
+                    )
                 )
+
+                if not response.text:
+                    raise ValueError("Gemini returned an empty response")
+
+                return schema.model_validate_json(response.text)
+
+            except ServerError as error:
+
+                if error.code != 503 or attempt == 2:
+                    raise
+
+                delay = min(2 ** attempt, 8)
+                delay += random.uniform(0, 1)
+
+                print(f"Gemini unavailable. Retrying in {delay:.1f}s")
 
                 time.sleep(delay)

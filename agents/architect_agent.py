@@ -1,4 +1,5 @@
 from llm.gemini_client import GeminiClient
+from schemas.architecture import Architecture
 
 
 class ArchitectAgent:
@@ -6,12 +7,13 @@ class ArchitectAgent:
     def __init__(self):
         self.llm = GeminiClient()
 
-    def run(self, requirement: str) -> str:
+    def run(self, requirement: str) -> Architecture:
 
         prompt = f"""
         You are a senior software architect.
 
-        Design a web application based on this requirement:
+        Design a Java Spring Boot web application
+        based on the following requirement:
 
         {requirement}
 
@@ -24,13 +26,17 @@ class ArchitectAgent:
         - Kubernetes
 
         Provide:
-        1. Application architecture
-        2. Components
-        3. REST API endpoints
-        4. Database entities
-        5. Deployment approach
+        - Application name and description
+        - Application components
+        - REST API endpoints
+        - Database entities and fields
+        - Acceptance criteria
+        - Deployment steps
 
-        Keep the response concise.
+        Use the provided output schema.
         """
 
-        return self.llm.generate(prompt)
+        return self.llm.generate_structured(
+            prompt,
+            Architecture
+        )
