@@ -100,7 +100,15 @@ The platform converts a requirement into an application, tests it, deploys it to
 - [ ] CRUD integration tests pass
 - [ ] Credentials are provided through secrets
 
+**Error Knowledge Base Integration**
+- Consult knowledge_base/errors before proposing fixes.
+- Match errors using compiler messages and context.
+- Apply only relevant verified solutions.
+- Validate fixes through Maven compilation.
+- Record newly resolved errors for future reuse.
+
 **Suggested implementation:** `agents/database_agent.py`
+
 
 ### 5. Code Reviewer Agent
 **Purpose:** Check generated code against correctness, security and maintainability gates.
@@ -283,6 +291,13 @@ The platform converts a requirement into an application, tests it, deploys it to
 - [ ] Includes passed, failed, skipped and missing stages
 - [ ] Reports actual coverage, p95 and error rate when available
 - [ ] Overall PASS is impossible when required evidence is missing
+
+**Error Knowledge Base Integration**
+- Search known errors for similar failure patterns.
+- Identify possible root causes.
+- Recommend documented resolutions.
+- Distinguish verified fixes from hypotheses.
+- Update the knowledge base after successful validation.
 
 **Suggested implementation:** `agents/analysis_agent.py`
 
