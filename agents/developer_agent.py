@@ -2,6 +2,7 @@ import json
 
 from llm.gemini_client import GeminiClient
 from schemas.code_generation import GeneratedProject
+from utils.context_loader import load_document
 
 
 class DeveloperAgent:
@@ -11,6 +12,7 @@ class DeveloperAgent:
 
     def run(self, architecture: dict) -> GeneratedProject:
 
+        technology_stack = load_document("technology_stack")
         prompt = f"""
         You are a senior Java Spring Boot developer.
 
@@ -18,6 +20,10 @@ class DeveloperAgent:
         project from the following architecture:
 
         {json.dumps(architecture, indent=2)}
+
+        Approved technology stack:
+
+        {technology_stack}
 
         Requirements:
         - Java 21
