@@ -6,3 +6,4 @@ class AgentState(TypedDict):
     architecture: dict
     status: str
     build_result: dict
+    build_analysis: dict
