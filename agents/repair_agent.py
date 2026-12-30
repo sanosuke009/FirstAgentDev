@@ -15,14 +15,17 @@ class RepairAgent:
     def propose(
         self,
         build_result: dict,
-        build_analysis: dict
+        build_analysis: dict,
+        project_dir: str = "employee-app"
     ) -> RepairProposal:
 
         source_files = read_source_files([
             "pom.xml",
             "src/main/java/com/agentic/employee/Employee.java",
             "src/main/java/com/agentic/employee/EmployeeController.java"
-        ])
+        ],
+        project_dir=project_dir
+    )
 
         if build_result.get("status") == "SUCCESS":
             return RepairProposal(

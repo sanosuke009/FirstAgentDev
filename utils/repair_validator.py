@@ -3,7 +3,8 @@ from utils.source_reader import read_source_file
 
 
 def validate_repair_proposal(
-    proposal: RepairProposal
+    proposal: RepairProposal,
+    project_dir: str = "employee-app"
 ) -> dict:
 
     errors = []
@@ -11,7 +12,7 @@ def validate_repair_proposal(
     for repair in proposal.repairs:
 
         try:
-            source = read_source_file(repair.file_path)
+            source = read_source_file(repair.file_path, project_dir=project_dir)
 
         except (ValueError, FileNotFoundError) as exc:
             errors.append(
