@@ -22,10 +22,21 @@ def main():
         """,
         "architecture": {},
         "status": "PENDING",
-        "build_result": {}
+        "build_result": {},
+        "build_analysis": {}
     }
 
     result = graph.invoke(initial_state)
+
+    print("\nPipeline Status:")
+    print(result["status"])
+
+    print("\nBuild Result:")
+    print(result["build_result"])
+
+    if result.get("build_analysis"):
+        print("\nBuild Failure Analysis:")
+        print(result["build_analysis"])
 
     print("\n=== ARCHITECTURE JSON ===\n")
 

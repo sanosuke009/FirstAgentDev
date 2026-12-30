@@ -1,4 +1,6 @@
 from langgraph.graph import StateGraph, START, END
+from agents.build_failure_analyzer import BuildFailureAnalyzer
+from llm.gemini_client import GeminiClient
 
 from orchestrator.state import AgentState
 from agents.architect_agent import ArchitectAgent
@@ -47,6 +49,19 @@ def success_node(state: AgentState):
 def failure_node(state: AgentState):
     return {"status": "PIPELINE_FAILED"}
 
+def build_failure_analysis_node(state: AgentState):
+
+    analyzer = BuildFailureAnalyzer(GeminiClient())
+
+    analysis = analyzer.analyze(
+        state["build_result"]
+    )
+
+    return {
+        "build_analysis": analysis,
+        "status": "BUILD_ANALYZED"
+    }
+
 
 def build_graph():
     workflow = StateGraph(AgentState)
@@ -55,16 +70,24 @@ def build_graph():
     workflow.add_node("maven_validation", maven_validation_node)
     workflow.add_node("success", success_node)
     workflow.add_node("failure", failure_node)
+    workflow.add_node(
+        "build_failure_analysis",
+        build_failure_analysis_node
+    )
 
     workflow.add_edge(START, "architect")
     workflow.add_edge("architect", "maven_validation")
+    workflow.add_edge(
+        "build_failure_analysis",
+        "failure"
+    )
 
     workflow.add_conditional_edges(
         "maven_validation",
         route_build,
         {
             "success": "success",
-            "failure": "failure"
+            "failure": "build_failure_analysis"
         }
     )
 
