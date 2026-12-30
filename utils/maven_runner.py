@@ -1,6 +1,7 @@
 import subprocess
 from pathlib import Path
 from datetime import datetime, timezone
+import os
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +31,9 @@ def run_maven(
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     log_file = reports_dir / f"maven_{timestamp}.log"
 
-    command = ["mvn.cmd", *goals]
+    maven_executable = "mvn.cmd" if os.name == "nt" else "mvn"
+
+    command = [maven_executable, *goals]
 
     try:
         result = subprocess.run(

@@ -21,7 +21,8 @@ def main():
         - REST API
         """,
         "architecture": {},
-        "status": "PENDING"
+        "status": "PENDING",
+        "build_result": {}
     }
 
     result = graph.invoke(initial_state)
@@ -36,6 +37,8 @@ def main():
     )
 
     print("\nStatus:", result["status"])
+    print("\nBuild Result:")
+    print(result["build_result"])
 
     output_dir = Path("generated")
     output_dir.mkdir(exist_ok=True)
