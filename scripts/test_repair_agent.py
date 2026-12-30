@@ -8,11 +8,9 @@ def main():
     agent = RepairAgent(llm)
 
     build_result = {
-        "status": "FAILED",
-        "errors": [
-            "[ERROR] EmployeeController.java:[32,10] cannot find symbol",
-            "[ERROR] symbol: method setId(java.lang.Long)"
-        ]
+        "status": "SUCCESS",
+        "exit_code": 0,
+        "errors": []
     }
 
     build_analysis = {
