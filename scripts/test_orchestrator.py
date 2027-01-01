@@ -23,10 +23,23 @@ def main():
         "architecture": {},
         "status": "PENDING",
         "build_result": {},
-        "build_analysis": {}
+        "build_analysis": {},
+        "repair_proposal": None,
+        "repair_validation": {},
+        "repair_result": {},
+        "repair_attempts": 0
     }
 
     result = graph.invoke(initial_state)
+
+    print("\nPipeline Status:", result["status"])
+    print("Repair Attempts:", result["repair_attempts"])
+    print("Build Result:", result["build_result"])
+
+    if result.get("repair_proposal"):
+        print(
+            result["repair_proposal"].model_dump_json(indent=2)
+        )
 
     print("\nPipeline Status:")
     print(result["status"])
